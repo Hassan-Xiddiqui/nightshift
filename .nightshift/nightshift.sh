@@ -8,6 +8,9 @@ set -uo pipefail
 NIGHTSHIFT_CONFIG="${NIGHTSHIFT_CONFIG:-.nightshift/config}"
 [ -f "$NIGHTSHIFT_CONFIG" ] && . "$NIGHTSHIFT_CONFIG"
 
+# Directory this script lives in (so we can find sibling scripts wherever installed).
+SELF_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd || echo .)"
+
 TASKS_FILE="${TASKS_FILE:-tasks.json}"
 PROGRESS_FILE="${PROGRESS_FILE:-PROGRESS.md}"
 CLAUDE_CMD="${CLAUDE_CMD:-claude}"        # override to mock in testing
@@ -250,8 +253,10 @@ Implement ONLY this task and meet the acceptance criteria."
     continue
   fi
 
-  # Stage the task's WORK only — exclude bookkeeping so the no-op guard is accurate.
-  git add -A -- . ":!$TASKS_FILE" ":!$PROGRESS_FILE"
+  # Stage the task's WORK only — exclude bookkeeping + our ephemera so the no-op
+  # guard measures real output (works even if these aren't gitignored).
+  git add -A -- . ":!$TASKS_FILE" ":!$PROGRESS_FILE" ":!$LEARNINGS_FILE" \
+    ":!STATUS.md" ":!SUMMARY.md" ":!QUESTIONS.md" ":!.nightshift/logs"
 
   # (1d) No-op guard — never commit an empty change (fixes the --allow-empty false-success bug).
   if git diff --cached --quiet; then
@@ -274,7 +279,7 @@ log "Finished. $done_n done, $def_n deferred."
 
 # (Phase 3) Morning handoff + idle status.
 write_status "idle (run finished)"
-if [ -x .nightshift/summary.sh ]; then
-  PROGRESS_FILE="$PROGRESS_FILE" .nightshift/summary.sh "$TASKS_FILE" SUMMARY.md >/dev/null 2>&1 \
+if [ -x "$SELF_DIR/summary.sh" ]; then
+  PROGRESS_FILE="$PROGRESS_FILE" "$SELF_DIR/summary.sh" "$TASKS_FILE" SUMMARY.md >/dev/null 2>&1 \
     && log "Wrote SUMMARY.md and STATUS.md." || true
 fi
