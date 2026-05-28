@@ -11,10 +11,14 @@ while [ $# -gt 0 ]; do case "$1" in -p) prompt="$2"; shift 2;; *) shift;; esac; 
 title=$(printf '%s\n' "$prompt" | grep -m1 '^Task: ' | sed 's/^Task: //')
 slug=$(printf '%s' "$title" | tr '[:upper:] ' '[:lower:]_' | tr -cd 'a-z0-9_')
 
-# Marker lives OUTSIDE the repo so the engine's clean_tree can't delete it
-# (a real usage limit clears by time, not by a file in the work tree).
+# Usage-limit simulation. Fires once (marker outside the repo so clean_tree can't
+# delete it — a real limit clears by time, not a file). Trigger via MOCK_LIMIT=1
+# (every task until reset) OR a story titled with "[limit]" (hit mid-run on that task).
 MOCK_MARKER="${MOCK_MARKER:-${TMPDIR:-/tmp}/ns_mock_limit_done}"
-if [ "${MOCK_LIMIT:-0}" = "1" ] && [ ! -f "$MOCK_MARKER" ]; then
+want_limit=0
+[ "${MOCK_LIMIT:-0}" = "1" ] && want_limit=1
+case "$title" in *"[limit]"*) want_limit=1;; esac
+if [ "$want_limit" = "1" ] && [ ! -f "$MOCK_MARKER" ]; then
   touch "$MOCK_MARKER"
   echo "[mock-claude] Claude usage limit reached ∙ resets in 2h 14m"
   exit 0

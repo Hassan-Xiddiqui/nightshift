@@ -16,9 +16,18 @@ the user approves before any run. Two approval gates: the design note first, the
 
 ## Workflow
 
+### 0. Gather context (read the project's own docs first)
+Before planning, build context from the project itself so nothing is missed:
+- Read every Markdown doc in the project: `git ls-files '*.md' '**/*.md'` (or glob `**/*.md`,
+  skipping `node_modules`/`vendor`/`.git`). Prioritize `README*`, `CLAUDE.md`, `docs/**`,
+  `ARCHITECTURE*`, `CONTRIBUTING*`, and any `*.md` the user names explicitly.
+- If the user points to a specific doc/spec ("plan from docs/spec.md"), treat that as the
+  primary source and still scan the rest for supporting context.
+- Use this to ground the plan in the project's real conventions, stack, and goals.
+
 ### 1. Restate & scope
-Restate the feature in 1–2 sentences. Confirm the **autonomy tier** (strict / balanced /
-autonomous) and any constraints. One question at a time if unsure.
+Restate the feature in 1–2 sentences, grounded in what the docs say. Confirm the
+**autonomy tier** (strict / balanced / autonomous) and any constraints. One question at a time if unsure.
 
 ### 2. Design note → `DESIGN.md` (GATE 1)
 Write a short `DESIGN.md`:

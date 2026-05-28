@@ -15,13 +15,15 @@ then unattended for hours. Local-first (git-bash on Windows / WSL); not yet publ
 - Confirm we're in a **git repo** with a **clean tree**. If dirty, stop and ask to commit/stash.
 
 ### 2. Install the engine if missing
-If `.nightshift/nightshift.sh` is absent, install it:
+If `.nightshift/nightshift.sh` is absent in the current project, install it from the
+plugin's bundled copy:
 ```bash
-<nightshift-home>/.nightshift/install.sh "$PWD"
+"${CLAUDE_PLUGIN_ROOT}/.nightshift/install.sh" "$PWD"
 ```
-(`<nightshift-home>` = where Nightshift is checked out.) This seeds `.nightshift/`
-(engine, `config`, `RULES.md`, starter `tasks.json`) and wires `.gitignore`. It never
-overwrites an existing `config` or `tasks.json`.
+This seeds the project's `.nightshift/` (engine, `config`, `RULES.md`, starter `tasks.json`)
+and wires `.gitignore`. It never overwrites an existing `config` or `tasks.json`.
+(When running from a plain git clone instead of an installed plugin, use the repo's own
+`.nightshift/install.sh` path.)
 
 ### 3. Configure (once)
 Open `.nightshift/config`. Ensure `TEST_CMD` is set to the project's real test command
@@ -35,8 +37,10 @@ git switch -c nightshift/$(date +%Y%m%d-%H%M)
 ```
 
 ### 5. Plan → APPROVE (the one gate)
-Use the **nightshift-plan** skill to turn the goal into `.nightshift/tasks.json`:
-DESIGN.md → premortem → ≤30-min stories → validate. Then:
+First **gather project context**: read every Markdown doc in the project (`README*`,
+`CLAUDE.md`, `docs/**`, any `**/*.md`), plus any doc the user explicitly points to
+("plan from docs/spec.md"). Then use the **nightshift-plan** skill to turn the goal +
+that context into `.nightshift/tasks.json`: DESIGN.md → premortem → ≤30-min stories → validate. Then:
 ```bash
 .nightshift/validate_tasks.sh .nightshift/tasks.json
 ```

@@ -1,0 +1,19 @@
+{
+  "name": "nightshift-tools",
+  "description": "Nightshift — autonomous overnight dev-task loop driven by the official claude CLI.",
+  "version": "0.1.0",
+  "owner": {
+    "name": "Hassan Siddiqui",
+    "email": "hassanxiddiqui@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "nightshift",
+      "source": "./",
+      "description": "From one /nightshift invoke: plan a goal into tasks, then run them unattended (implement, test, commit, defer/split, wait out the 5h limit) and leave a morning SUMMARY.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": ["automation", "autonomous", "task-loop", "overnight"]
+    }
+  ]
+}

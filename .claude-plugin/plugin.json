@@ -1,0 +1,13 @@
+{
+  "name": "nightshift",
+  "displayName": "Nightshift",
+  "version": "0.1.0",
+  "description": "Autonomous overnight dev partner: from one /nightshift invoke it plans a goal into tasks, then runs them unattended via the official claude CLI — implement, test, commit each, defer/split failures, wait out the 5-hour usage limit and resume, and leave a morning SUMMARY. Throwaway-branch, secret-deny, and test-gate safety throughout.",
+  "author": {
+    "name": "Hassan Siddiqui",
+    "email": "hassanxiddiqui@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": ["automation", "autonomous", "task-loop", "overnight", "claude-cli", "nightshift"],
+  "skills": "./skills/"
+}
