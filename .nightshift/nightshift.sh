@@ -2,6 +2,12 @@
 # Nightshift — Phase 1 engine. Drives the OFFICIAL claude CLI in a loop, safely.
 set -uo pipefail
 
+# Load settings from a config file (one place instead of env vars on every run).
+# If present, values here take precedence; otherwise the env/defaults below apply.
+# Point NIGHTSHIFT_CONFIG elsewhere, or just don't create the file, to use env vars.
+NIGHTSHIFT_CONFIG="${NIGHTSHIFT_CONFIG:-.nightshift/config}"
+[ -f "$NIGHTSHIFT_CONFIG" ] && . "$NIGHTSHIFT_CONFIG"
+
 TASKS_FILE="${TASKS_FILE:-tasks.json}"
 PROGRESS_FILE="${PROGRESS_FILE:-PROGRESS.md}"
 CLAUDE_CMD="${CLAUDE_CMD:-claude}"        # override to mock in testing
@@ -186,7 +192,7 @@ while :; do
   set_status "$id" "in_progress"
   write_status "Task $id: $title"
 
-  prompt="Work autonomously on ONE task. Follow CLAUDE.md.
+  prompt="Work autonomously on ONE task. Follow the operating rules in .nightshift/RULES.md (and this project's CLAUDE.md if present).
 Autonomy tier: $autonomy — $(autonomy_rules "$autonomy")
 Task: $title
 Acceptance criteria:

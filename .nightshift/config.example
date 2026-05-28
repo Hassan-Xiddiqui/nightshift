@@ -1,0 +1,34 @@
+# Nightshift config — copy to .nightshift/config and edit.
+# Sourced by nightshift.sh. Plain bash assignments (no spaces around =).
+# These take precedence over environment variables when the file exists.
+
+# Paths (defaults match the installed layout). Usually leave these.
+TASKS_FILE=".nightshift/tasks.json"
+PROGRESS_FILE="PROGRESS.md"
+
+# Command that must pass before each task is committed. Empty = skip the gate
+# (not recommended for real runs). Example: "npm test"  /  "pytest -q"  /  "go test ./..."
+TEST_CMD=""
+
+# Autonomy tier: strict | balanced | autonomous
+AUTONOMY="balanced"
+
+# Tools the loop lets claude use. Add Write so it can create new files.
+ALLOWED_TOOLS="Read,Edit,Write,Bash(git:*)"
+
+# Halt after this many consecutive task failures (broken-environment guard).
+CIRCUIT_MAX=3
+
+# Per-task wall-clock cap (timeout(1) format). A task exceeding this is killed
+# and treated as a failure. NOTE: separate from the 5h usage-limit wait below.
+TASK_TIMEOUT=30m
+
+# Attempts before a failing task is deferred (1 retry then defer = 2).
+MAX_ATTEMPTS=2
+
+# Fallback seconds to wait when the 5-hour usage limit is hit, before resuming
+# the same task. 18000 = 5h. (Best-effort: not a parsed reset time yet.)
+RESET_WAIT=18000
+
+# Iteration safety cap.
+MAX_TASKS=100
