@@ -153,7 +153,7 @@ failing task, and blocks its dependents. (Verified.)
 - Did a supervised real run on a throwaway branch behave well?
 - Any rule in Part 1 you want changed before we harden it?
 
-## PHASE 1 — Unattended safety   ·   STATUS: 🔨 built & demonstrated (awaiting user confirm)   ·   TOP PRIORITY
+## PHASE 1 — Unattended safety   ·   STATUS: ✅ DONE (merged to main)   ·   TOP PRIORITY
 > Settled this phase: circuit breaker = 3 consecutive failures · per-task timeout = 30m ·
 > wait-for-reset on the 5h limit (RESET_WAIT fallback) · secret deny = `.env* secrets/ *.pem *.key id_rsa* credentials* *.p12` ·
 > notifications = log-only. Engine refuses a dirty baseline and on `main`/`master`; `clean_tree`
@@ -174,7 +174,7 @@ failures; never stages secrets; a failing task retries then defers.
 - Which paths are secret/off-limits and must never be staged?
 - Want a notification (desktop/Slack) on pause, resume, and finish?
 
-## PHASE 2 — Planning front end (lite, pre-BMAD)   ·   STATUS: 🔨 built & demonstrated (awaiting user confirm)
+## PHASE 2 — Planning front end (lite, pre-BMAD)   ·   STATUS: ✅ DONE (merged to main)
 > Settled: story granularity = one commit / ≤30 min · premortem step = yes · DESIGN.md first
 > (gate 1) then tasks.json (gate 2) · planner lives in the `nightshift-plan` skill ·
 > `.nightshift/validate_tasks.sh` checks schema, unique ids, dep refs, and dependency cycles.
@@ -189,7 +189,7 @@ approve.
 - Save the design note as a file for your review first?
 - Use this lite planner now, or skip straight to BMAD in Phase 5?
 
-## PHASE 3 — Observability + morning handoff   ·   STATUS: 🔨 built & demonstrated (awaiting user confirm)
+## PHASE 3 — Observability + morning handoff   ·   STATUS: ✅ DONE (merged to main)
 > Settled: minimal view (no web dashboard) · `STATUS.md` (live, rewritten each task) +
 > tailable `.nightshift/logs/run-*.log` · `SUMMARY.md` sections = Done+commits / Needs-you-blocked /
 > Decisions-changes / Next-up + how-to-review, via `.nightshift/summary.sh` (also run on demand,
@@ -203,7 +203,7 @@ live status view (tail log + `STATUS.md`). Full web dashboard deferred.
 - What matters most in the morning summary?
 - Where should logs live?
 
-## PHASE 4 — Polish   ·   STATUS: 🔨 built & demonstrated (awaiting user confirm)
+## PHASE 4 — Polish   ·   STATUS: ✅ DONE (merged to main)
 > Settled: default tier = balanced · full tier rules embedded in each prompt (not just the label) ·
 > `LEARNINGS.md` (tracked, durable) fed into every prompt · blockers bundled into `QUESTIONS.md`
 > (gitignored) and echoed in SUMMARY · auto-decompose = LITE (defer + QUESTIONS entry suggesting a split).
