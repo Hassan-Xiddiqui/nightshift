@@ -16,7 +16,7 @@ slug=$(printf '%s' "$title" | tr '[:upper:] ' '[:lower:]_' | tr -cd 'a-z0-9_')
 MOCK_MARKER="${MOCK_MARKER:-${TMPDIR:-/tmp}/ns_mock_limit_done}"
 if [ "${MOCK_LIMIT:-0}" = "1" ] && [ ! -f "$MOCK_MARKER" ]; then
   touch "$MOCK_MARKER"
-  echo "[mock-claude] Usage limit reached — resets at 9:00am. Try again later."
+  echo "[mock-claude] Claude usage limit reached ∙ resets in 2h 14m"
   exit 0
 fi
 

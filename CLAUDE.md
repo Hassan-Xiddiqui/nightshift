@@ -157,8 +157,12 @@ failing task, and blocks its dependents. (Verified.)
 > Settled this phase: circuit breaker = 3 consecutive failures · per-task timeout = 30m ·
 > wait-for-reset on the 5h limit (RESET_WAIT fallback) · secret deny = `.env* secrets/ *.pem *.key id_rsa* credentials* *.p12` ·
 > notifications = log-only. Engine refuses a dirty baseline and on `main`/`master`; `clean_tree`
-> keeps each task starting clean. CAVEAT: the 5h-limit detection is output-pattern based
-> (`LIMIT_PATTERN`) and not yet verified against the real CLI's limit message — tune on first real run.
+> keeps each task starting clean. 5h-limit detection (`LIMIT_PATTERN`) hardened against the actual
+> claude 2.1.x binary strings ("usage limit reached", "5-hour session limit", "resets in",
+> "out of usage credits", "weekly limit", "upgrade to increase your usage limit") and pattern-tested:
+> matches real limit messages, ignores transient 429s; end-to-end pause/resume verified with real-style
+> wording. REMAINING CAVEAT: `RESET_WAIT` is a fixed 5h fallback, not a parsed reset time, and the live
+> 5h event itself can only be confirmed by actually hitting quota.
 **Build:** (a) 5-hour limit handling — detect via timeout + output parse + exit
 code, parse the reset time, wait, then resume the SAME task (not counted as a
 failure); (b) circuit breaker — halt after N consecutive failures; (c) scoped git

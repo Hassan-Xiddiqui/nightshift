@@ -22,8 +22,12 @@ MAX_ATTEMPTS="${MAX_ATTEMPTS:-2}"         # 1 retry then defer
 RESET_WAIT="${RESET_WAIT:-18000}"         # fallback seconds to wait on usage limit (5h)
 SECRET_DENY="${SECRET_DENY:-.env secrets/ .pem .key id_rsa credentials .p12}"
 LEARNINGS_FILE="${LEARNINGS_FILE:-LEARNINGS.md}"   # fed into every task prompt
-# Output patterns that mean "5-hour usage limit hit" (best-effort; tune to real CLI).
-LIMIT_PATTERN="${LIMIT_PATTERN:-(usage limit|rate limit|5-hour limit|limit reached|resets at|try again later)}"
+# Output patterns that mean the SUBSCRIPTION usage limit was hit (5-hour or weekly),
+# so the loop should wait for reset and resume — NOT a transient 429 (those fall
+# through to the normal retry ladder). Strings grounded in the claude 2.1.x binary:
+# "usage limit reached", "5-hour session limit", "resets in", "out of usage credits",
+# "weekly limit", "7-day", "upgrade to increase your usage limit".
+LIMIT_PATTERN="${LIMIT_PATTERN:-(usage limit reached|out of (extra )?usage|out of usage credits|5-?hour( session)? limit|7-?day (weekly )?limit|weekly limit|limit will reset|resets in|upgrade to increase your usage limit)}"
 
 RUN_LOG="${RUN_LOG:-}"   # set after the repo check; tailable event log
 log() {
