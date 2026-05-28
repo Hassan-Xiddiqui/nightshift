@@ -3,8 +3,46 @@
   "autonomy": "balanced",
   "stop_condition": "all tasks done",
   "stories": [
-    {"id":"1","title":"Create greeting module","priority":1,"deps":[],"acceptance":["greet returns hello"],"status":"pending","attempts":0,"commit":null},
-    {"id":"2","title":"Add farewell module","priority":2,"deps":["1"],"acceptance":["bye returns goodbye"],"status":"pending","attempts":0,"commit":null},
-    {"id":"3","title":"Wire modules into index","priority":3,"deps":["1","2"],"acceptance":["index imports both"],"status":"pending","attempts":0,"commit":null}
+    {
+      "id": "1",
+      "title": "Create greeting module",
+      "priority": 1,
+      "deps": [],
+      "acceptance": [
+        "greet returns hello"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null
+    },
+    {
+      "id": "2",
+      "title": "Add farewell module",
+      "priority": 2,
+      "deps": [
+        "1"
+      ],
+      "acceptance": [
+        "bye returns goodbye"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null
+    },
+    {
+      "id": "3",
+      "title": "Wire modules into index",
+      "priority": 3,
+      "deps": [
+        "1",
+        "2"
+      ],
+      "acceptance": [
+        "index imports both"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null
+    }
   ]
 }

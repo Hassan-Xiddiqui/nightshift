@@ -1,0 +1,6 @@
+# Nightshift ephemeral run output (regenerated each run, not source)
+.nightshift/logs/
+STATUS.md
+SUMMARY.md
+QUESTIONS.md
+# NOTE: LEARNINGS.md is durable knowledge — intentionally tracked, not ignored.

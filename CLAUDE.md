@@ -49,9 +49,9 @@ Say so plainly and explain why. The loop defers the task and moves on. Never loo
 forever retrying the same failing thing.
 
 ## Project context (FILL IN during setup)
-- **Stack:**
-- **Test command:**
-- **Conventions / do-not-touch:**
+- **Stack:** Bash shell tooling (`.nightshift/nightshift.sh` engine) + jq, driving the official `claude` CLI. No app runtime.
+- **Test command:** none yet — dry run uses `.nightshift/mock_claude.sh`; no app under test.
+- **Conventions / do-not-touch:** keep `*.sh` LF (`.gitattributes`); never touch `main`/`master`; always run on a throwaway branch; official `claude` CLI only (ban-safety); never stage/print secrets.
 
 ---
 
@@ -153,7 +153,12 @@ failing task, and blocks its dependents. (Verified.)
 - Did a supervised real run on a throwaway branch behave well?
 - Any rule in Part 1 you want changed before we harden it?
 
-## PHASE 1 — Unattended safety   ·   STATUS: ⬜ next   ·   TOP PRIORITY
+## PHASE 1 — Unattended safety   ·   STATUS: 🔨 built & demonstrated (awaiting user confirm)   ·   TOP PRIORITY
+> Settled this phase: circuit breaker = 3 consecutive failures · per-task timeout = 30m ·
+> wait-for-reset on the 5h limit (RESET_WAIT fallback) · secret deny = `.env* secrets/ *.pem *.key id_rsa* credentials* *.p12` ·
+> notifications = log-only. Engine refuses a dirty baseline and on `main`/`master`; `clean_tree`
+> keeps each task starting clean. CAVEAT: the 5h-limit detection is output-pattern based
+> (`LIMIT_PATTERN`) and not yet verified against the real CLI's limit message — tune on first real run.
 **Build:** (a) 5-hour limit handling — detect via timeout + output parse + exit
 code, parse the reset time, wait, then resume the SAME task (not counted as a
 failure); (b) circuit breaker — halt after N consecutive failures; (c) scoped git
@@ -169,7 +174,10 @@ failures; never stages secrets; a failing task retries then defers.
 - Which paths are secret/off-limits and must never be staged?
 - Want a notification (desktop/Slack) on pause, resume, and finish?
 
-## PHASE 2 — Planning front end (lite, pre-BMAD)   ·   STATUS: ⬜
+## PHASE 2 — Planning front end (lite, pre-BMAD)   ·   STATUS: 🔨 built & demonstrated (awaiting user confirm)
+> Settled: story granularity = one commit / ≤30 min · premortem step = yes · DESIGN.md first
+> (gate 1) then tasks.json (gate 2) · planner lives in the `nightshift-plan` skill ·
+> `.nightshift/validate_tasks.sh` checks schema, unique ids, dep refs, and dependency cycles.
 **Build:** an interactive step that turns "build X" into a short design note and a
 populated `tasks.json` of right-sized stories with acceptance criteria; optional
 premortem pass. (This is the seam BMAD augments in Phase 5.)
@@ -181,7 +189,11 @@ approve.
 - Save the design note as a file for your review first?
 - Use this lite planner now, or skip straight to BMAD in Phase 5?
 
-## PHASE 3 — Observability + morning handoff   ·   STATUS: ⬜
+## PHASE 3 — Observability + morning handoff   ·   STATUS: 🔨 built & demonstrated (awaiting user confirm)
+> Settled: minimal view (no web dashboard) · `STATUS.md` (live, rewritten each task) +
+> tailable `.nightshift/logs/run-*.log` · `SUMMARY.md` sections = Done+commits / Needs-you-blocked /
+> Decisions-changes / Next-up + how-to-review, via `.nightshift/summary.sh` (also run on demand,
+> e.g. "I'm awake"). Logs + STATUS.md + SUMMARY.md are gitignored ephemera (engine ignores them too).
 **Build:** a `SUMMARY.md` generator (Done / Decisions / Needs-you / Next /
 how-to-review), triggered at run end or when you say "I'm awake"; plus a minimal
 live status view (tail log + `STATUS.md`). Full web dashboard deferred.
@@ -191,7 +203,10 @@ live status view (tail log + `STATUS.md`). Full web dashboard deferred.
 - What matters most in the morning summary?
 - Where should logs live?
 
-## PHASE 4 — Polish   ·   STATUS: ⬜
+## PHASE 4 — Polish   ·   STATUS: 🔨 built & demonstrated (awaiting user confirm)
+> Settled: default tier = balanced · full tier rules embedded in each prompt (not just the label) ·
+> `LEARNINGS.md` (tracked, durable) fed into every prompt · blockers bundled into `QUESTIONS.md`
+> (gitignored) and echoed in SUMMARY · auto-decompose = LITE (defer + QUESTIONS entry suggesting a split).
 **Build:** autonomy tiers fully wired into prompts; `QUESTIONS.md` bundling of
 human-needed items; `LEARNINGS.md` fed into future prompts; auto-decompose of
 repeatedly-failing tasks.
